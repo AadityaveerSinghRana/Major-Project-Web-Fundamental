@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARTSCAPE – Photo Showcase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="logo" id="logo">Artscape</a>
+    <div class="audio-controls">
+      <audio id="exhibitionAudio" controls loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+      <button id="audioToggleBtn" class="pill">Play Ambient Music</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Landing page: choose a genre -->
+    <section id="landing" class="landing">
+      <h1>Explore paintings by style</h1>
+      <p class="sub">Choose a genre from the painting tree.</p>
+      <div class="genre-tree" aria-label="Painting genres">
+        <button id="allPaintingsBtn" class="genre-root fade-in" type="button">
+          <span>All Paintings</span>
+          <small id="allPaintingsCount">Loading artworks...</small>
+        </button>
+        <div id="genreGrid" class="genre-grid"></div>
+      </div>
+      <p id="landingStatus" class="status hidden"></p>
+    </section>
+
+    <!-- Exhibition page -->
+    <section id="exhibition" class="exhibition hidden">
+      <div class="toolbar">
+        <button id="backBtn" class="pill">← Genres</button>
+        <input id="searchInput" type="search" placeholder="Search title, artist or medium">
+        <select id="sortSelect" aria-label="Sort photos">
+          <option value="default">Sort: Default</option>
+          <option value="year-desc">Year: Newest first</option>
+          <option value="artist-asc">Artist: A–Z</option>
+        </select>
+        <span class="likes">♥️ <strong id="totalLikes">0</strong> total likes</span>
+      </div>
+      <h2 id="genreTitle"></h2>
+      <p id="statusMessage" class="status hidden"></p>
+      <div id="gallery" class="gallery"></div>
+    </section>
+  </main>
+
+  <!-- Details box (opens on single click) -->
+  <div id="detailsBox" class="backdrop hidden">
+    <div class="details">
+      <button id="closeDetailsBtn" class="close" aria-label="Close details">✕</button>
+      <div id="detailsContent"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>Click the heart or double-click a photo to like it; click the heart again to remove your like.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
